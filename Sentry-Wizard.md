@@ -5,7 +5,7 @@ Sistema di Face-recognition e sentiment analysis con stima del rischio per simul
 Tra lo studio ed i test effettuati, la versione **Sentry-Wizard** è la più stabile tra le tre. In questa distribuzione abbiamo eliminato del tutto la necessità di avere due reti neurali distinte per analizzare l'espressione facciale e l'identità del soggetto. Il file `sentry_wizard.py` contiene per intero tutta la meccanica di rilevamento video, sfruttando la *webcam* integrata del pc, simulando un flusso dati ottenibile online (eg. *webcam per il traffico*, *webcam nelle stazioni*, *ecc...*). 
 
 ## 3.2 Set-Up e Training
-Assumendo che abbiate i **Requirements** elencati, è necessario **creare** (nel caso non siano già presenti) le seguenti cartelle. Per farlo basterà eseguire i seguenti comandi:
+Assumendo che abbiate i **Requirements** elencati nella [WIKI](https://github.com/Basionkler/Sentry-Wizard/wiki/1.-Installazione-e-Requisiti), è necessario **creare** (nel caso non siano già presenti) le seguenti cartelle. Per farlo basterà eseguire i seguenti comandi:
 
 ```
 cd Sentry-Wizard
@@ -60,7 +60,7 @@ In questa sezione verrà discusso brevemente il funzionamento di questi due file
 in `dict_create.py` abbiamo implementato un sistema di caching per migliorare i risultati ottenuti con le precedenti versioni. Inizialmente il sistema faceva un confronto, per ogni frame, tra l'immagine ottenuta e tutte le immagini del database, restituendo quella che aveva la **minor distanza tra istogrammi**. Questo era un risultato molto incerto e troppo variabile che ci portava ad ottenere un cambio di identità quasi per ogni frame. Abbiamo dunque inserito un sistema di **caching** in cui creare una mappatura tra **labels** e **lista di confidence**. Basandosi sul principio che usa l'algoritmo **simulated-annealing**, si parte con una certa energia di partenza che decrementa ad ogni passaggio. Per ogni frame analizzato, se la confidence è superiore ad una certa soglia, viene inserita l'immagine in una lista associata alla relativa etichetta. Eseguendo questo processo fino ad esaurimento dell'energia, viene generata una mappa **chiave/lista_di_valori**. Questi dati vengono elaborati per calcolare uno **score** e restituire l'etichetta con lo score più alto. Se lo score è più basso di una soglia scelta (modificabile), allora il soggetto non verrà riconosciuto e verrà visualizzato **Unknown** come identità.
 
 ## 3.4 Avvio del programma
-Una volta creati i riferimenti citati in **3.2**, sarà possibile lanciare il programma e verificarne le prestazioni ed il funzionamento:
+Una volta creati i riferimenti citati nella **3.2**, sarà possibile lanciare il programma e verificarne le prestazioni ed il funzionamento:
 
 ```
 python sentry_wizard.py
