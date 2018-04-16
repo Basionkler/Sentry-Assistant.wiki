@@ -19,7 +19,7 @@ https://github.com/ageitgey/face_recognition
 
 dopo aver implementato un progetto di face recognition funzionante utilizzando le **API** fornite dalla libreria di ageitgey ci si è scontrati con il riconoscimento delle emozioni. Non essendo questa rete neurale predisposta a tale task si è provato ad affiancarla ad altre reti piu specifiche per quel compito.
 
-Dopo svariati tentativi e vari reti provate si è giunti alla versione **1.0 (alfa-recognizer)** in cui il riconoscimento dei volti era affidato alle api di ageitgey e il riconoscimento del sentiment tramite OpenCV riprendendo gli studi effetuati da rionaldichandraseta con **facifier**:
+Dopo svariati tentativi e vari reti provate si è giunti alla versione **1.0 (alfa-recognizer)** in cui il riconoscimento dei volti era affidato alle api di ageitgey e il riconoscimento del sentiment tramite OpenCV riprendendo gli studi effettuati da rionaldichandraseta con **facifier**:
 https://github.com/rionaldichandraseta/facifier 
 
 Questa prima versione del progetto presentava però forti rallentamenti dovuti all'utilizzo di due differenti *reti neurali* per cui si è cercato un modo per snellire l'intero sistema. 
@@ -30,4 +30,4 @@ Si sono quindi provate due strade per utilizzare la stessa rete per riconoscere 
 
 La prima strada è stata provare ad utilizzare la rete di **Face_recognition** per riconoscere anche le emozioni. Si è provato ad addestrare la rete per il riconoscimento di quest'ultime ma i risultati sono stati molto deludenti, la rete pur essendo addestrata sulle emozioni è creata per matchare l'identita, di conseguenza i risultati che forniva in output non erano corretti. Si è quindi provato ad estrarre i valori delle singole componenti del volto e siamo riusciti ad ottenere un array con le coordinate delle *features facciali* (sopracciglia, lineamenti, taglio degli occhi, forma delle labbra, ecc..), a cui è necessario però affiancare un classificatore per associarle alle emozioni. Poichè però la seconda strada dava risutati più promettenti si è abbandonato questa in favore dell'altra.
 
-La seconda strada provata è stata quella di utilizzare OpenCV per enntrambi i task, i risultati ottenuti sono stati piuttosto soddisfacienti e la reattività del sistema è migliorata di molto.
+La seconda strada provata è stata quella di utilizzare OpenCV per entrambi i task, i risultati ottenuti sono stati piuttosto soddisfacenti e la reattività del sistema è migliorata di molto.
