@@ -1,5 +1,5 @@
 # Introduzione 
-Progetto sviluppato da Federico Ferri e Marco Pietrangeli.
+Progetto sviluppato da **Federico Ferri** e **Marco Pietrangeli**.
 
 ## Storia del progetto
 Questo progetto nasce dalla voglia di studiare una possibile applicazione dell'intelligenza artificiale e del machine learning nel campo di organizzazioni di intelligence e sicurezza.
